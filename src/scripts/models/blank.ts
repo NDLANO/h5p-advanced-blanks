@@ -419,8 +419,7 @@ export class Blank extends ClozeElement {
     if (closeCorrectMatches.length > 0) {
       if (this.settings.warnSpellingErrors) {
         this.displayTooltip(
-          this.getSpellingMistakeMessage(closeCorrectMatches[0].usedAlternative,
-            this.enteredText),
+          this.getSpellingMistakeMessage(closeCorrectMatches[0].usedAlternative, this.enteredText),
           MessageType.Retry,
           surpressTooltips
         );

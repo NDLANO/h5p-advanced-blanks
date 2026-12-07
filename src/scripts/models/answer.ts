@@ -25,7 +25,11 @@ export class Answer {
    * @param {ISettings} settings Application settings.
    */
   constructor(
-    answerText: string, reaction: string, showHighlight: boolean, highlight: number, private settings: ISettings
+    answerText: string,
+    reaction: string,
+    showHighlight: boolean,
+    highlight: number,
+    private settings: ISettings
   ) {
     this.alternatives = answerText.split(/\//).map((s) => s.trim());
     this.message = new Message(reaction, showHighlight, highlight);
@@ -128,8 +132,7 @@ export class Answer {
     for (const alternative of this.alternatives) {
       const cleanedAlternative = this.cleanString(alternative);
 
-      const diff = jsdiff.diffChars(cleanedAlternative, cleanedAttempt,
-        { ignoreCase: !this.settings.caseSensitive });
+      const diff = jsdiff.diffChars(cleanedAlternative, cleanedAttempt, { ignoreCase: !this.settings.caseSensitive });
       const changeCount = this.getChangesCountFromDiff(diff);
 
       if (changeCount === 0) {

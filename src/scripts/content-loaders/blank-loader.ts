@@ -40,7 +40,10 @@ export class BlankLoader {
    * @returns {BlankLoader} BlankLoader singleton instance.
    */
   public static initialize(
-    settings: ISettings, localization: H5PLocalization, jquery: JQueryStatic, messageService: MessageService
+    settings: ISettings,
+    localization: H5PLocalization,
+    jquery: JQueryStatic,
+    messageService: MessageService
   ): BlankLoader {
     this._instance = new BlankLoader(settings, localization, jquery, messageService);
 
@@ -81,7 +84,11 @@ export class BlankLoader {
    * @returns {Blank} Configured Blank instance.
    */
   public createBlank(
-    id: string, correctText: string, hintText: string, incorrectAnswers: any[], defaultOrder: string[]
+    id: string,
+    correctText: string,
+    hintText: string,
+    incorrectAnswers: any[],
+    defaultOrder: string[]
   ): Blank {
     const blank = new Blank(this.settings, this.localization, this.jquery, this.messageService, id);
     if (correctText) {

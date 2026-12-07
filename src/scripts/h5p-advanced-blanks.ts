@@ -102,7 +102,11 @@ export default class AdvancedBlanks extends (H5P.Question as { new( type:string,
     this.settings = new H5PSettings(params);
     this.localization = new H5PLocalization(params);
     this.repository = new H5PDataRepository(
-      params, this.settings, this.localization, <JQueryStatic> this.jQuery, unwrapper
+      params,
+      this.settings,
+      this.localization,
+      <JQueryStatic> this.jQuery,
+      unwrapper
     );
     this.messageService = new MessageService(this.jQuery);
     BlankLoader.initialize(this.settings, this.localization, this.jQuery, this.messageService);
@@ -290,7 +294,8 @@ export default class AdvancedBlanks extends (H5P.Question as { new( type:string,
           contentData: this.extras,
           textIfSubmitting: this.localization.getTextFromLabel(LocalizationLabels.submitAllButton),
           icon: 'check'
-        });
+        }
+      );
     }
 
     // Show solution button
@@ -327,7 +332,8 @@ export default class AdvancedBlanks extends (H5P.Question as { new( type:string,
           },
           styleType: 'secondary',
           icon: 'retry'
-        });
+        }
+      );
     }
   }
 

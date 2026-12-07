@@ -46,7 +46,10 @@ export class ClozeLoader {
    * @returns {object} Result containing html, orderedAllElementsList, highlightInstances, and blanksInstances.
    */
   private static convertMarkupToSpans(html: string, blanks: Blank[]): {
-    html: string, orderedAllElementsList: ClozeElement[], highlightInstances: Highlight[], blanksInstances: Blank[]
+    html: string,
+    orderedAllElementsList: ClozeElement[],
+    highlightInstances: Highlight[],
+    blanksInstances: Blank[]
   } {
     const orderedAllElementsList: ClozeElement[] = [];
     const highlightInstances: Highlight[] = [];

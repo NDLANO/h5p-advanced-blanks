@@ -38,9 +38,7 @@ export class H5PDataRepository implements IDataRepository {
    * @param {JQueryStatic} jquery jQuery instance.
    * @param {Unwrapper} unwrapper Unwrapper helper.
    */
-  constructor(private h5pConfigData: any, private settings: ISettings,
-    private localization: H5PLocalization, private jquery: JQueryStatic,
-    private unwrapper: Unwrapper) {
+  constructor(private h5pConfigData: any, private settings: ISettings, private localization: H5PLocalization, private jquery: JQueryStatic, private unwrapper: Unwrapper) {
 
   }
 
@@ -97,8 +95,7 @@ export class H5PDataRepository implements IDataRepository {
           highlight: answer.optionsIncorrect.highlight
         }));
 
-      const blank = BlankLoader.instance.createBlank('cloze-' + H5P.createUUID() + '-' + i,
-        correctAnswer.text, correctAnswer.hint, incorrectAnswers, defaultOrder);
+      const blank = BlankLoader.instance.createBlank('cloze-' + H5P.createUUID() + '-' + i, correctAnswer.text, correctAnswer.hint, incorrectAnswers, defaultOrder);
 
       blank.finishInitialization();
       blanks.push(blank);
